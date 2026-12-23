@@ -1,0 +1,13 @@
+/build/
+*.apk
+*.idsig
+*.jks
+*.keystore
+*.pem
+*.p12
+*.mp4
+*.env
+secret
+local.properties
+.idea/
+.DS_Store
