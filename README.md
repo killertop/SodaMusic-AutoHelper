@@ -4,7 +4,15 @@
 
 **无需 USB 连接电脑，无需开启开发者模式，也无需 Root。安装后只需开启「汽水点击助手」的无障碍服务。**
 
-**[下载 v0.3 APK](https://github.com/killertop/SodaMusic-AutoHelper/releases/download/v0.3/SodaHelper-0.3.apk)** · [版本记录](CHANGELOG.md) · [MIT 许可](LICENSE)
+**[下载 v0.6 APK](https://github.com/killertop/SodaMusic-AutoHelper/releases/download/v0.6/SodaHelper-0.6.apk)** · [版本记录](CHANGELOG.md) · [MIT 许可](LICENSE)
+
+## v0.6 更新亮点
+
+- **直播退出二次确认**。点击直播间右上角 × 后，如果出现「为你精选以下直播」，助手会连续两次核对弹窗标题和底部「退出不看了」，确认后点击退出。
+- **购物车直播间**。主播关闭送礼、底部显示购物车时，助手也能识别这类直播间。
+- **红色和绿色奖励按钮**。优先处理弹窗里的「领取奖励」，避免误点背景广告上的关闭按钮。
+
+已安装本仓库 v0.3 正式包的用户可直接覆盖安装 [v0.6](https://github.com/killertop/SodaMusic-AutoHelper/releases/tag/v0.6)。升级前请停止助手，升级后检查无障碍服务是否已开启。
 
 ## 第一步 · 开启无障碍权限
 
@@ -29,7 +37,7 @@
 
 ## 兼容性
 
-适用于 Android 11 及以上版本。识别模板来自小米 17 的 1220 × 2656 竖屏画面，仅做过录屏回放测试。其他屏幕比例、显示缩放或应用版本可能导致漏识别或误触。
+适用于 Android 11 及以上版本。识别模板来自小米 17 的 1220 × 2656 竖屏画面，已用截图和录屏回放验证识别逻辑，尚未完成 v0.6 真机全流程测试。其他屏幕比例、显示缩放或应用版本可能导致漏识别或误触。
 
 本项目与汽水音乐无官方关联。
 
@@ -52,5 +60,5 @@ sdkmanager "platforms;android-35" "build-tools;35.0.1"
 
 - `src/Main.java` 提供设置入口和使用说明。
 - `src/Helper.java` 负责控制条、前台检查、定时截图和手势。
-- `src/Detect.java` 在 610 × 1328 的参考画面上匹配模板，返回等待、关闭优惠券、关闭广告、领取或退出直播。
+- `src/Detect.java` 在 610 × 1328 的参考画面上匹配模板，返回等待、关闭优惠券、关闭广告、领取、退出直播或确认退出。
 - `assets/` 仅含识别所需的局部文字和按钮图案。第三方界面元素及商标归各自权利人所有。

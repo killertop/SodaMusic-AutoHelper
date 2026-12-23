@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="local.soda.helper" android:versionCode="3" android:versionName="0.3">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="local.soda.helper" android:versionCode="6" android:versionName="0.6">
   <uses-sdk android:minSdkVersion="30" android:targetSdkVersion="35"/>
   <application android:label="&#x6C7D;&#x6C34;&#x70B9;&#x51FB;&#x52A9;&#x624B;" android:allowBackup="false" android:theme="@android:style/Theme.Material.Light.NoActionBar">
     <activity android:name=".Main" android:exported="true">

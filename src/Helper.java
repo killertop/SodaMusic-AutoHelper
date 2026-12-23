@@ -180,7 +180,7 @@ public class Helper extends AccessibilityService {
       pause("已离开");
       return;
     }
-    if ((a == 4 || a == 2) && pending != a) {
+    if ((a == 5 || a == 4 || a == 2) && pending != a) {
       pending = a;
       tick(550);
       return;
@@ -192,7 +192,7 @@ public class Helper extends AccessibilityService {
       return;
     }
     int x = a == 4 ? 574 : a == 2 ? 557 : 305,
-        y = a == 4 ? 117 : a == 1 ? 1092 : a == 2 ? 102 : 733;
+        y = a == 5 ? 1253 : a == 4 ? 117 : a == 1 ? 1092 : a == 2 ? 102 : 733;
     Path path = new Path();
     path.moveTo(w * x / 610f, height * y / 1328f);
     if (!dispatchGesture(
@@ -206,7 +206,7 @@ public class Helper extends AccessibilityService {
     }
     last = a;
     since = SystemClock.elapsedRealtime();
-    state.setText(a == 4 ? "退出直播" : a == 1 ? "关闭优惠券" : a == 2 ? "关闭广告" : "领取奖励");
+    state.setText(a == 5 ? "退出不看了" : a == 4 ? "退出直播" : a == 1 ? "关闭优惠券" : a == 2 ? "关闭广告" : "领取奖励");
     if (a == 3) count++;
     tick(1250);
   }
