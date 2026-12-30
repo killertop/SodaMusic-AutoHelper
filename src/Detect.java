@@ -2,7 +2,9 @@ package local.soda.helper;
 
 class Detect {
   int[][] refs = new int[Detect.names.length][];
-  static final String[] names = {"done", "exit", "claim", "cross", "coupon", "pale", "small","heading","leave"};
+  static final String[] names = {
+    "done", "exit", "claim", "cross", "coupon", "pale", "small", "heading", "leave", "details"
+  };
   static final int[][] box = {
     {450, 90, 82, 25},
     {546, 92, 22, 22},
@@ -10,7 +12,10 @@ class Detect {
     {290, 1076, 30, 32},
     {240, 521, 130, 42},
     {450, 90, 92, 25},
-    {546, 92, 22, 22},{190,678,230,32},{244,1239,122,28}
+    {546, 92, 22, 22},
+    {190, 678, 230, 32},
+    {244, 1239, 122, 28},
+    {255, 1113, 100, 30}
   };
   int[] p;
 
@@ -133,6 +138,18 @@ class Detect {
     return false;
   }
 
+  boolean detailsSheet() {
+    for (int x : new int[] {135, 475}) {
+      int btn = p[1128 * 610 + x];
+      if ((btn >> 16 & 255) < 195 || (btn >> 8 & 255) > 110 || (btn & 255) > 160) return false;
+      for (int y : new int[] {601, 1030, 1230}) {
+        int c = p[y * 610 + x];
+        if ((c & 255) < 230 || (c >> 8 & 255) < 230 || (c >> 16 & 255) < 230) return false;
+      }
+    }
+    return whiteShape(9);
+  }
+
   int run(int[] pixels) {
     p = pixels;
     int banner = p[1175 * 610 + 95];
@@ -142,6 +159,13 @@ class Detect {
     if (live()) return 4;
     if (match(2) && (p[735 * 610 + 200] >> 8 & 255) > 150 && (p[820 * 610 + 190] & 255) > 220)
       return 3;
+    if (detailsSheet()) {
+      boolean earned =
+          (whiteShape(5) && whiteShape(6))
+              || (whiteShape(0) && whiteShape(1))
+              || (match(0) && match(1));
+      return earned ? 6 : 0;
+    }
     if (whiteShape(5) && whiteShape(6)) return 2;
     int light = 0;
     for (int x = 100; x < 550; x += 10) if ((p[80 * 610 + x] & 255) > 160) light++;

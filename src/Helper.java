@@ -16,8 +16,9 @@ public class Helper extends AccessibilityService {
   TextView state;
   Button toggle;
   boolean active;
-  int version, count, last, pending;
+  int version, count, last, pending, retries;
   long since;
+  boolean backUsed;
 
   protected void onServiceConnected() {
     wm = getSystemService(WindowManager.class);
@@ -67,7 +68,8 @@ public class Helper extends AccessibilityService {
             return;
           }
           active = true;
-          count = last = pending = 0;
+          count = last = pending = retries = 0;
+          backUsed = false;
           since = SystemClock.elapsedRealtime();
           toggle.setText("暂停");
           tick(100);
@@ -180,13 +182,37 @@ public class Helper extends AccessibilityService {
       pause("已离开");
       return;
     }
-    if ((a == 5 || a == 4 || a == 2) && pending != a) {
+    if ((a == 6 || a == 5 || a == 4 || a == 2) && pending != a) {
       pending = a;
       tick(550);
       return;
     }
     pending = 0;
-    if (a == 0 || a == last) {
+    long elapsed = SystemClock.elapsedRealtime() - since;
+    if (a == 6) {
+      if (backUsed) {
+        if (elapsed > 5000) pause("请手动关闭浮窗");
+        else tick(700);
+        return;
+      }
+      if (!performGlobalAction(GLOBAL_ACTION_BACK)) {
+        pause("请手动关闭浮窗");
+        return;
+      }
+      state.setText("尝试关闭浮窗");
+      last = 6;
+      backUsed = true;
+      since = SystemClock.elapsedRealtime();
+      tick(1500);
+      return;
+    }
+    if (a == 2 && last == 2 && elapsed >= 3500) {
+      if (retries >= 2) {
+        pause("请手动关闭广告");
+        return;
+      }
+      retries++;
+    } else if (a == 0 || a == last) {
       state.setText("已点 " + count + " 次");
       tick(700);
       return;
@@ -204,10 +230,14 @@ public class Helper extends AccessibilityService {
       pause("点击失败");
       return;
     }
+    if (a != 2) retries = 0;
     last = a;
     since = SystemClock.elapsedRealtime();
     state.setText(a == 5 ? "退出不看了" : a == 4 ? "退出直播" : a == 1 ? "关闭优惠券" : a == 2 ? "关闭广告" : "领取奖励");
-    if (a == 3) count++;
+    if (a == 3) {
+      count++;
+      backUsed = false;
+    }
     tick(1250);
   }
 }

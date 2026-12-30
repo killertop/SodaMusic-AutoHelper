@@ -176,7 +176,7 @@ public class Main extends Activity {
     TextView name = txt("汽水点击助手", 21, ink, true);
     pad(name, 11, 0);
     head.addView(name, new LinearLayout.LayoutParams(0, -2, 1));
-    head.addView(txt("v0.7", 13, muted, true));
+    head.addView(txt("v0.8", 13, muted, true));
     add(root, head, 0);
     LinearLayout hero = box(false);
     GradientDrawable grad =
