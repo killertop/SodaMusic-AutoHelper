@@ -10,8 +10,8 @@ tmp=$(mktemp -d build/tmp.XXXXXXXX)
 trap 'rm -rf "$tmp"' EXIT
 mkdir "$tmp/classes" "$tmp/dex"
 aapt2 compile --dir res -o "$tmp/res.zip"
-aapt2 link -o "$tmp/app.apk" -I "$jar" --manifest AndroidManifest.xml -A assets "$tmp/res.zip"
-javac -encoding UTF-8 --release 11 -cp "$jar" -d "$tmp/classes" src/*.java
+aapt2 link --java "$tmp" -o "$tmp/app.apk" -I "$jar" --manifest AndroidManifest.xml -A assets "$tmp/res.zip"
+javac -encoding UTF-8 --release 11 -cp "$jar" -d "$tmp/classes" src/*.java "$tmp/local/soda/helper/R.java"
 d8 --lib "$jar" --min-api 30 --output "$tmp/dex" "$tmp"/classes/local/soda/helper/*.class
 zip -qj "$tmp/app.apk" "$tmp/dex/classes.dex"
 zipalign -f 4 "$tmp/app.apk" "$tmp/aligned.apk"
